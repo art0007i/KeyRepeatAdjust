@@ -1,0 +1,43 @@
+# This file is used by the Thunderstore CLI to build and publish your mod to Thunderstore. https://github.com/thunderstore-io/thunderstore-cli
+
+[config]
+schemaVersion = "0.0.1"
+
+[package]
+namespace = "art0007i"
+name = "KeyRepeatAdjust"
+description = "Allows you to change the key repeat rate for the vr keyboard."
+websiteUrl = "https://github.com/art0007i/KeyRepeatAdjust"
+containsNsfwContent = false
+
+[package.dependencies] 
+ResoniteModding-BepisLoader = "1.5.1"
+ResoniteModding-BepisResoniteWrapper = "1.0.2"
+
+[build]
+icon = "./icon.png"
+readme = "./README.md"
+outdir = "./build"
+
+[[build.copy]]
+source = "./Plugin/bin/Release/KeyRepeatAdjust.dll"
+target = "plugins/KeyRepeatAdjust/"
+
+[[build.copy]]
+source = "./Plugin/bin/Release/KeyRepeatAdjust.pdb"
+target = "plugins/KeyRepeatAdjust/"
+
+[[build.copy]]
+source = "./CHANGELOG.md"
+target = "/"
+
+[[build.copy]]
+source = "./LICENSE"
+target = "/"
+
+[publish]
+repository = "https://thunderstore.io"
+communities = ["resonite"]
+
+[publish.categories]
+resonite = [ "mods", "controls" ] # TODO: Change this to your mod's categories, see https://thunderstore.io/api/experimental/community/resonite/category/ for a list of available categories
